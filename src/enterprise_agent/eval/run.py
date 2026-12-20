@@ -22,6 +22,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
+
 from enterprise_agent.agent.llm import CacheMode, LLMCache, estimate_cost_usd, make_llm
 from enterprise_agent.agent.runtime import mcp_tools, run_ticket
 from enterprise_agent.agent.templates import Runtime, compile_workflow
@@ -187,6 +189,8 @@ def write_outputs(report: dict[str, Any], out_dir: Path) -> Path:
 
 
 def main() -> None:
+    # A repo-local .env (gitignored) wins over a stale shell OPENAI_API_KEY.
+    load_dotenv(REPO_ROOT / ".env", override=True)
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--model", default="gpt-4o-mini")
     p.add_argument("--variant", choices=["baseline", "degraded"], default="baseline")
