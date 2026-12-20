@@ -32,6 +32,8 @@ jobs:
     # Fails if any golden case that passes in the committed baseline now fails.
     runs-on: ubuntu-latest
     needs: lint-type-test
+    # Skipped until a baseline from a real (recorded) run is committed.
+    if: hashFiles('results/baseline/gpt-4o-mini.json') != ''
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

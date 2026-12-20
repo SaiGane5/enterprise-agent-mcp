@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enterprise-agent-mcp · project dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5; --surface: #ffffff; --border: #e4e4e0;
+  --text: #191919; --text-2: #666666; --muted: #8a8a86;
+  --accent: #257de0; --s1: #257de0; --s2: #f47230;
+  --good: #008a17; --bad: #c8352f; --code-bg: #f1f1ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface: #191919; --border: #2c2c2c;
+    --text: #efefef; --text-2: #9c9c9c; --muted: #7a7a7a;
+    --accent: #338ced; --s1: #338ced; --s2: #e76624;
+    --good: #0aac23; --bad: #eb6263; --code-bg: #222;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+header { padding: 32px 24px 8px; max-width: 1120px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 16px; margin: 0 0 4px; }
+.sub { color: var(--text-2); margin: 0; max-width: 760px; }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--border); }
+nav div { max-width: 1120px; margin: 0 auto; padding: 8px 24px; display: flex; gap: 18px;
+  overflow-x: auto; }
+nav a { color: var(--text-2); text-decoration: none; white-space: nowrap; font-size: 13px; }
+nav a:hover { color: var(--text); }
+main { max-width: 1120px; margin: 0 auto; padding: 16px 24px 64px; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px; margin: 16px 0; scroll-margin-top: 48px; }
+.desc { color: var(--text-2); margin: 0 0 14px; font-size: 13px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.kpi .v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--text-2); font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border);
+  vertical-align: top; }
+th { color: var(--text-2); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+code, .mono { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.tag { display: inline-block; border: 1px solid var(--border); border-radius: 999px;
+  padding: 0 8px; font-size: 11px; color: var(--text-2); margin: 1px 2px 1px 0; }
+.ok { color: var(--good); } .err { color: var(--bad); font-size: 11px; }
+td { overflow-wrap: anywhere; }
+.note { border-left: 3px solid var(--muted); padding: 8px 12px; color: var(--text-2);
+  background: var(--code-bg); border-radius: 0 6px 6px 0; font-size: 13px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+select, input { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+  margin-right: 5px; vertical-align: -1px; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 10; }
+details summary { cursor: pointer; color: var(--text-2); font-size: 13px; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 16px; }
+.flow .n { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; background: var(--bg); }
+.flow .n b { display: block; font: 600 12px ui-monospace, Menlo, monospace; }
+.flow .n span { font-size: 11px; color: var(--text-2); }
+.flow .n.branch { border-color: var(--accent); }
+.flow .a { color: var(--muted); }
+.branches { font-size: 12px; color: var(--text-2); margin: -8px 0 14px; }
+a { color: var(--accent); }
+.scroll { max-height: 420px; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>enterprise-agent-mcp</h1>
+  <p class="sub">An IT-helpdesk triage agent built with LangGraph, calling enterprise data
+  sources through MCP tool wrappers (retries, OAuth2 refresh, timeouts, fault injection),
+  plus a golden-dataset eval harness with agent/tool/data failure attribution and a CI
+  regression gate. Every value on this page is generated from the code and committed results
+  by <code>scripts/build_dashboard.py</code>. · <a href="__REPO__">Source on GitHub</a></p>
+</header>
+<nav><div>
+  <a href="#overview">Overview</a><a href="#workflow">Workflow</a><a href="#tools">MCP tools</a>
+  <a href="#resilience">Resilience</a><a href="#explorer">Fault explorer</a>
+  <a href="#golden">Golden set</a><a href="#evals">Agent evals</a><a href="#tests">Tests &amp; CI</a>
+</div></nav>
+<main>
+
+<section id="overview">
+  <h2>At a glance</h2>
+  <p class="desc">Counts read from the repository at build time.</p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section id="workflow">
+  <h2>LangGraph workflow, declared from node templates</h2>
+  <p class="desc">Each phase is an instance of a reusable archetype (ToolStep, ToolLoop,
+  Classify, Validate, Route, Generate, Static). <code>compile_workflow()</code> turns the
+  declared spec into a StateGraph, so no edge is wired by hand. Nodes marked
+  <span class="tag">degraded</span> are the ones the deliberately worse variant changes.</p>
+  <div id="wf-diagram" class="flow"></div>
+  <table id="wf-table"><thead><tr><th>Node</th><th>Archetype</th><th>MCP tools</th>
+  <th>Behaviour</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="tools">
+  <h2>MCP tools (FastMCP server, stdio)</h2>
+  <p class="desc">Listed live from the server's <code>list_tools()</code>. Every tool returns
+  <code>{ok, data | error{code, retryable}, meta{attempts, latency_ms, auth_refreshes}}</code>
+  and never raises to the agent. Sources: SQLite (tickets, directory, status) and a FastAPI KB
+  behind OAuth2 client credentials.</p>
+  <table id="tools-table"><thead><tr><th>Tool</th><th>Arguments</th><th>Purpose</th></tr>
+  </thead><tbody></tbody></table>
+</section>
+
+<section id="resilience">
+  <h2>Resilience layer under fault injection</h2>
+  <p class="desc" id="res-desc"></p>
+  <div class="kpis" id="res-kpis" style="margin-bottom:16px"></div>
+  <div class="grid2">
+    <div>
+      <div class="row" style="justify-content:space-between;margin:0">
+        <strong style="font-size:13px">Tool-call success rate by fault seed</strong>
+        <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>resilience on</span>
+        <span><span class="sw" style="background:var(--s2)"></span>resilience off</span></div>
+      </div>
+      <svg id="chart" width="100%" viewBox="0 0 480 240" role="img"
+           aria-label="Tool-call success rate per seed, resilience on vs off"></svg>
+    </div>
+    <div>
+      <strong style="font-size:13px">Per-run detail (table view)</strong>
+      <table id="res-table"><thead><tr><th>Seed</th><th>Mode</th><th class="num">Calls OK</th>
+      <th class="num">Cases OK</th><th class="num">Retries</th><th class="num">401 refresh</th>
+      <th>Final errors</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="explorer">
+  <h2>Fault explorer: one case, side by side</h2>
+  <p class="desc">Seed 0, same injected faults in both modes. "errors seen" lists every failed
+  attempt; with resilience on they are retried or refreshed, with it off the first failure is
+  final.</p>
+  <div class="row"><label>Case <select id="case-pick"></select></label>
+    <label><input type="checkbox" id="only-faulted" checked> only cases with faults</label></div>
+  <div class="grid2">
+    <div><strong style="font-size:13px">resilience on</strong><table id="ex-on"></table></div>
+    <div><strong style="font-size:13px">resilience off</strong><table id="ex-off"></table></div>
+  </div>
+</section>
+
+<section id="golden">
+  <h2>Golden dataset</h2>
+  <p class="desc">Each case lists the expected route, team, tool set and the facts the final
+  answer must contain. Facts come from seed data (real asset tags, manager names, incident
+  IDs), so they can't be guessed.</p>
+  <div class="row">
+    <select id="g-route"><option value="">all routes</option></select>
+    <select id="g-scn"><option value="">all scenarios</option></select>
+    <input id="g-q" placeholder="search ticket text…">
+    <span class="desc" id="g-count" style="margin:0"></span>
+  </div>
+  <div class="scroll"><table id="g-table"><thead><tr><th>Case</th><th>Ticket</th>
+  <th>Expected route / team</th><th>Expected tools</th><th>Required facts</th></tr></thead>
+  <tbody></tbody></table></div>
+</section>
+
+<section id="evals">
+  <h2>Agent evaluation &amp; regression reports</h2>
+  <p class="desc">Scoring: route and team accuracy, tool precision/recall, fact coverage, task
+  success. Each failure is attributed to tool (an error after retries), data (the fact is in
+  no source) or agent (wrong route or team, missed tool, omitted fact). The CI gate fails on
+  any case that passed in the baseline and fails now.</p>
+  <div id="evals-body"></div>
+</section>
+
+<section id="tests">
+  <h2>Tests &amp; CI</h2>
+  <p class="desc">CI (GitHub Actions): ruff lint + format, mypy --strict, pytest, then an
+  offline eval that replays cached LLM responses (no API key) and gates on regressions against
+  the committed baseline.</p>
+  <div id="tests-body"></div>
+</section>
+</main>
+<div id="tip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (x) => (x * 100).toFixed(2) + '%';
+const tags = (xs) => xs.map(x => `<span class="tag">${esc(x)}</span>`).join('');
+const tip = $('#tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block';
+  tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+// Overview
+const nTests = Object.values(D.tests).reduce((a, b) => a + b.length, 0);
+const kpis = [
+  [D.tools.length, 'MCP tools'], [D.nodes.length, 'workflow nodes'],
+  [new Set(D.nodes.map(n => n.archetype)).size, 'node archetypes'],
+  [D.golden.length, 'golden cases'], [new Set(D.golden.map(g => g.scenario)).size, 'scenarios'],
+  [nTests, 'pytest tests'], [D.counts.seed['policies.json'], 'KB policies'],
+  [D.counts.seed['employees.json'], 'synthetic employees'],
+];
+$('#kpis').innerHTML = kpis.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+// Workflow
+$('#wf-table tbody').innerHTML = D.nodes.map(n => `<tr><td><code>${n.name}</code>
+  ${n.degraded_changed ? '<span class="tag">degraded</span>' : ''}</td><td>${n.archetype}</td>
+  <td>${tags(n.tools)}</td><td>${esc(n.detail)}</td></tr>`).join('');
+const byName = Object.fromEntries(D.nodes.map(n => [n.name, n]));
+const plain = {}; for (const [a, b] of D.edges) if (!/ \(/.test(b)) plain[a] = b;
+const br = {}; for (const [a, b] of D.edges) { const m = b.match(/^(.*) \((.*)\)$/); if (m) (br[a] ||= []).push([m[2], m[1]]); }
+// main path: follow plain edges, at branches take the first ("ok"/escalate) target
+const path = []; let cur = 'intake'; const seen = new Set();
+while (cur && cur !== '__end__' && !seen.has(cur)) { seen.add(cur); path.push(cur);
+  cur = plain[cur] || (br[cur] ? br[cur][0][1] : null); }
+const chip = n => `<div class="n${br[n] ? ' branch' : ''}"><b>${n}</b><span>${byName[n].archetype}</span></div>`;
+$('#wf-diagram').innerHTML = path.map(chip).join('<span class="a">→</span>') + '<span class="a">→</span><span class="tag">END</span>';
+$('#wf-diagram').insertAdjacentHTML('afterend', '<div class="branches">' + Object.entries(br).map(([a, ts]) =>
+  `<code>${a}</code> branches: ` + ts.map(([k, t]) => `${k === '*' ? 'other routes' : k} → <code>${t}</code>`).join(' · ')).join('<br>') +
+  '<br><code>fallback</code> → <code>summarize</code></div>');
+
+// Tools
+$('#tools-table tbody').innerHTML = D.tools.map(t => `<tr><td><code>${t.name}</code></td>
+  <td class="mono">${t.args.map(esc).join('<br>')}</td><td>${esc(t.description)}</td></tr>`).join('');
+
+// Resilience
+const R = D.resilience;
+if (R) {
+  const on = R.aggregate.resilience_on, off = R.aggregate.resilience_off;
+  $('#res-desc').innerHTML = `Real runs: each golden case's oracle tool plan replayed against
+    the real MCP server over stdio. Fault rates per call attempt: <code>${esc(R.faults)}</code>, seeds
+    ${R.seeds.join(', ')}. Fault decisions are deterministic, so both modes face the same faults.
+    Source: <code>results/tool_resilience/tool_resilience.json</code>.`;
+  $('#res-kpis').innerHTML = [
+    [pct(on.tool_call_success_rate), `tool-call success, resilience on (${on.tool_calls_ok}/${on.tool_calls})`],
+    [pct(off.tool_call_success_rate), `tool-call success, resilience off (${off.tool_calls_ok}/${off.tool_calls})`],
+    [pct(on.case_success_rate), `cases with all calls OK, on (${on.cases_all_calls_ok}/${on.cases})`],
+    [pct(off.case_success_rate), `cases with all calls OK, off (${off.cases_all_calls_ok}/${off.cases})`],
+    [on.retries, 'retries performed (on)'], [on.auth_refreshes, '401 → token refreshes (on)'],
+  ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  $('#res-table tbody').innerHTML = R.runs.map(r => `<tr><td>${r.seed}</td><td>${r.resilience ? 'on' : 'off'}</td>
+    <td class="num">${r.tool_calls_ok}/${r.tool_calls}</td><td class="num">${r.cases_all_calls_ok}/${r.cases}</td>
+    <td class="num">${r.retries}</td><td class="num">${r.auth_refreshes}</td>
+    <td class="mono">${Object.entries(r.final_errors_by_code).map(([k, v]) => `${k} ${v}`).join('<br>') || '—'}</td></tr>`).join('');
+  // Grouped bar chart, 0-100% y axis
+  const svg = $('#chart'), W = 480, H = 240, L = 40, B = 30, T = 14, Rt = 10;
+  const ph = H - B - T, pw = W - L - Rt;
+  const y = v => T + ph * (1 - v);
+  let s = '';
+  for (const g of [0, .25, .5, .75, 1]) {
+    s += `<line x1="${L}" x2="${W - Rt}" y1="${y(g)}" y2="${y(g)}" stroke="var(--border)" stroke-width="1"/>`;
+    s += `<text x="${L - 6}" y="${y(g) + 4}" text-anchor="end" font-size="11" fill="var(--text-2)">${g * 100}%</text>`;
+  }
+  const seeds = R.seeds, gw = pw / seeds.length, bw = 30;
+  seeds.forEach((sd, i) => {
+    const cx = L + gw * i + gw / 2;
+    [true, false].forEach((mode, j) => {
+      const r = R.runs.find(x => x.seed === sd && x.resilience === mode);
+      const v = r.tool_call_success_rate, x = cx + (j ? 1 : -bw - 1), top = y(v), h = y(0) - top;
+      const color = mode ? 'var(--s1)' : 'var(--s2)';
+      s += `<path d="M${x},${y(0)} V${top + 4} Q${x},${top} ${x + 4},${top} H${x + bw - 4} Q${x + bw},${top} ${x + bw},${top + 4} V${y(0)} Z" fill="${color}"/>`;
+      s += `<text x="${x + bw / 2}" y="${top - 4}" text-anchor="middle" font-size="11" fill="var(--text)">${(v * 100).toFixed(1)}</text>`;
+      s += `<rect x="${x - 4}" y="${T}" width="${bw + 8}" height="${ph}" fill="transparent" data-tip="seed ${sd} · resilience ${mode ? 'on' : 'off'}<br>${r.tool_calls_ok}/${r.tool_calls} calls OK (${pct(v)})<br>retries ${r.retries} · refreshes ${r.auth_refreshes}"/>`;
+    });
+    s += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--text-2)">seed ${sd}</text>`;
+  });
+  s += `<line x1="${L}" x2="${W - Rt}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)" stroke-width="1"/>`;
+  svg.innerHTML = s;
+  svg.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => showTip(e, el.dataset.tip));
+    el.addEventListener('mouseleave', hideTip);
+  });
+}
+
+// Fault explorer
+const C = D.calls, onK = 'tools-seed0-on', offK = 'tools-seed0-off';
+function byCase(rows) { const m = {}; for (const r of rows || []) (m[r.case] ||= []).push(r); return m; }
+const onC = byCase(C[onK]), offC = byCase(C[offK]);
+function fillCases() {
+  const only = $('#only-faulted').checked;
+  const ids = Object.keys(onC).sort().filter(id => !only || onC[id].some(r => r.errors_seen.length));
+  $('#case-pick').innerHTML = ids.map(id => `<option>${id}</option>`).join('');
+  renderCase();
+}
+function callTable(rows) {
+  return '<thead><tr><th>Tool</th><th class="num">Attempts</th><th>Errors seen</th><th>Result</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td><code>${r.tool}</code></td><td class="num">${r.attempts ?? '—'}</td>
+      <td class="mono">${r.errors_seen.filter(e => e !== 'NOT_FOUND').join(', ') || '—'}${r.auth_refreshes ? ' <span class="tag">401 refreshed</span>' : ''}</td>
+      <td class="${r.ok ? 'ok' : 'err'}">${r.ok ? '✓ ok' : '✗ ' + esc(r.error)}</td></tr>`).join('') + '</tbody>';
+}
+function renderCase() {
+  const id = $('#case-pick').value;
+  $('#ex-on').innerHTML = id ? callTable(onC[id]) : '';
+  $('#ex-off').innerHTML = id ? callTable(offC[id]) : '';
+}
+if (C[onK]) { $('#only-faulted').onchange = fillCases; $('#case-pick').onchange = renderCase; fillCases(); }
+
+// Golden set
+const routes = [...new Set(D.golden.map(g => g.expected_route))].sort();
+const scns = [...new Set(D.golden.map(g => g.scenario))].sort();
+$('#g-route').innerHTML += routes.map(r => `<option>${r}</option>`).join('');
+$('#g-scn').innerHTML += scns.map(r => `<option>${r}</option>`).join('');
+function renderGolden() {
+  const r = $('#g-route').value, sc = $('#g-scn').value, q = $('#g-q').value.toLowerCase();
+  const rows = D.golden.filter(g => (!r || g.expected_route === r) && (!sc || g.scenario === sc) &&
+    (!q || (g.subject + ' ' + g.body).toLowerCase().includes(q)));
+  $('#g-count').textContent = `${rows.length} of ${D.golden.length} cases`;
+  $('#g-table tbody').innerHTML = rows.map(g => `<tr><td><code>${g.case_id}</code></td>
+    <td><strong>${esc(g.subject)}</strong><br><span style="color:var(--text-2)">${esc(g.body)}</span></td>
+    <td>${g.expected_route}${g.expected_team ? '<br><code>' + g.expected_team + '</code>' : ''}</td>
+    <td>${tags(g.expected_tools)}</td><td>${tags(g.required_facts)}</td></tr>`).join('');
+}
+['#g-route', '#g-scn'].forEach(s => $(s).onchange = renderGolden); $('#g-q').oninput = renderGolden;
+renderGolden();
+
+// Agent evals
+if (!D.agent_runs.length) {
+  $('#evals-body').innerHTML = `<div class="note"><strong>Not run yet.</strong> The OpenAI
+    account available while building this had no API credits, so no LLM-driven runs exist.
+    Nothing is shown rather than estimated. Once runs are recorded (<code>python -m
+    enterprise_agent.eval.run</code>), they appear here from <code>results/runs/*.json</code>
+    with per-model metrics, and <code>eval.compare</code> produces the regression diff by cause.</div>`;
+} else {
+  $('#evals-body').innerHTML = `<table><thead><tr><th>Run</th><th>Model</th><th>Variant</th><th>Faults</th>
+    <th class="num">Task success</th><th class="num">Route acc.</th><th class="num">Tool P / R</th>
+    <th class="num">Fact cov.</th><th>Failures (agent/tool/data)</th><th>Source</th></tr></thead><tbody>` +
+    D.agent_runs.map(({run, summary: s, file}) => `<tr><td>${esc(run.name)}</td><td>${esc(run.model)}</td>
+      <td>${run.variant}</td><td class="mono">${run.faults ? esc(run.faults) + (run.resilience ? ' (on)' : ' (off)') : '—'}</td>
+      <td class="num">${s.passed}/${s.cases} (${pct(s.task_success_rate)})</td><td class="num">${pct(s.route_accuracy)}</td>
+      <td class="num">${s.tool_precision.toFixed(3)} / ${s.tool_recall.toFixed(3)}</td><td class="num">${pct(s.fact_coverage)}</td>
+      <td>${s.failures_by_cause.agent} / ${s.failures_by_cause.tool} / ${s.failures_by_cause.data}</td>
+      <td><code>${esc(file)}</code></td></tr>`).join('') + '</tbody></table>';
+}
+
+// Tests
+$('#tests-body').innerHTML = `<p style="margin:0 0 8px"><strong>${nTests}</strong> tests collected by pytest.</p>` +
+  Object.entries(D.tests).map(([f, ts]) => `<details><summary><code>${esc(f)}</code> · ${ts.length}</summary>
+  <div class="mono" style="padding:6px 0 10px 14px;color:var(--text-2)">${ts.map(esc).join('<br>')}</div></details>`).join('');
+</script>
+</body>
+</html>

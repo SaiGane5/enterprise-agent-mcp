@@ -1,0 +1,159 @@
+{
+  "faults": "5xx=0.15,latency=0.05,401=0.1,malformed=0.05",
+  "seeds": [
+    "0",
+    "1",
+    "2"
+  ],
+  "aggregate": {
+    "resilience_on": {
+      "tool_calls": 1026,
+      "tool_calls_ok": 1023,
+      "tool_call_success_rate": 0.9971,
+      "cases": 204,
+      "cases_all_calls_ok": 201,
+      "case_success_rate": 0.9853,
+      "retries": 334,
+      "auth_refreshes": 58
+    },
+    "resilience_off": {
+      "tool_calls": 1026,
+      "tool_calls_ok": 720,
+      "tool_call_success_rate": 0.7018,
+      "cases": 204,
+      "cases_all_calls_ok": 38,
+      "case_success_rate": 0.1863,
+      "retries": 0,
+      "auth_refreshes": 0
+    }
+  },
+  "runs": [
+    {
+      "name": "tools-seed0-on",
+      "faults": "5xx=0.15,latency=0.05,401=0.1,malformed=0.05",
+      "seed": "0",
+      "resilience": true,
+      "tool_calls": 342,
+      "tool_calls_ok": 341,
+      "tool_call_success_rate": 0.9971,
+      "cases": 68,
+      "cases_all_calls_ok": 67,
+      "case_success_rate": 0.9853,
+      "faults_observed": 118,
+      "retries": 114,
+      "auth_refreshes": 25,
+      "final_errors_by_code": {
+        "UPSTREAM_UNAVAILABLE": 1
+      },
+      "latency_ms_p50": 2.9,
+      "latency_ms_p95": 173.9
+    },
+    {
+      "name": "tools-seed0-off",
+      "faults": "5xx=0.15,latency=0.05,401=0.1,malformed=0.05",
+      "seed": "0",
+      "resilience": false,
+      "tool_calls": 342,
+      "tool_calls_ok": 234,
+      "tool_call_success_rate": 0.6842,
+      "cases": 68,
+      "cases_all_calls_ok": 8,
+      "case_success_rate": 0.1176,
+      "faults_observed": 111,
+      "retries": 0,
+      "auth_refreshes": 0,
+      "final_errors_by_code": {
+        "AUTH_FAILED": 20,
+        "MALFORMED_DATA": 22,
+        "TIMEOUT": 11,
+        "UPSTREAM_UNAVAILABLE": 55
+      },
+      "latency_ms_p50": 3.5,
+      "latency_ms_p95": 29.2
+    },
+    {
+      "name": "tools-seed1-on",
+      "faults": "5xx=0.15,latency=0.05,401=0.1,malformed=0.05",
+      "seed": "1",
+      "resilience": true,
+      "tool_calls": 342,
+      "tool_calls_ok": 340,
+      "tool_call_success_rate": 0.9942,
+      "cases": 68,
+      "cases_all_calls_ok": 66,
+      "case_success_rate": 0.9706,
+      "faults_observed": 126,
+      "retries": 120,
+      "auth_refreshes": 14,
+      "final_errors_by_code": {
+        "UPSTREAM_UNAVAILABLE": 2
+      },
+      "latency_ms_p50": 2.7,
+      "latency_ms_p95": 2047.5
+    },
+    {
+      "name": "tools-seed1-off",
+      "faults": "5xx=0.15,latency=0.05,401=0.1,malformed=0.05",
+      "seed": "1",
+      "resilience": false,
+      "tool_calls": 342,
+      "tool_calls_ok": 237,
+      "tool_call_success_rate": 0.693,
+      "cases": 68,
+      "cases_all_calls_ok": 17,
+      "case_success_rate": 0.25,
+      "faults_observed": 109,
+      "retries": 0,
+      "auth_refreshes": 0,
+      "final_errors_by_code": {
+        "AUTH_FAILED": 13,
+        "MALFORMED_DATA": 11,
+        "TIMEOUT": 31,
+        "UPSTREAM_UNAVAILABLE": 50
+      },
+      "latency_ms_p50": 3.6,
+      "latency_ms_p95": 2003.9
+    },
+    {
+      "name": "tools-seed2-on",
+      "faults": "5xx=0.15,latency=0.05,401=0.1,malformed=0.05",
+      "seed": "2",
+      "resilience": true,
+      "tool_calls": 342,
+      "tool_calls_ok": 342,
+      "tool_call_success_rate": 1.0,
+      "cases": 68,
+      "cases_all_calls_ok": 68,
+      "case_success_rate": 1.0,
+      "faults_observed": 104,
+      "retries": 100,
+      "auth_refreshes": 19,
+      "final_errors_by_code": {},
+      "latency_ms_p50": 2.95,
+      "latency_ms_p95": 2014.6
+    },
+    {
+      "name": "tools-seed2-off",
+      "faults": "5xx=0.15,latency=0.05,401=0.1,malformed=0.05",
+      "seed": "2",
+      "resilience": false,
+      "tool_calls": 342,
+      "tool_calls_ok": 249,
+      "tool_call_success_rate": 0.7281,
+      "cases": 68,
+      "cases_all_calls_ok": 13,
+      "case_success_rate": 0.1912,
+      "faults_observed": 97,
+      "retries": 0,
+      "auth_refreshes": 0,
+      "final_errors_by_code": {
+        "AUTH_FAILED": 18,
+        "MALFORMED_DATA": 15,
+        "TIMEOUT": 18,
+        "UPSTREAM_UNAVAILABLE": 42
+      },
+      "latency_ms_p50": 2.6,
+      "latency_ms_p95": 161.0
+    }
+  ]
+}
