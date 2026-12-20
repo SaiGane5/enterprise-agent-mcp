@@ -1,0 +1,758 @@
+[
+  {
+    "ticket_id": "T-1501",
+    "requester_id": "E1034",
+    "subject": "Docking station disconnects monitors",
+    "body": "Dock drops displays and USB intermittently. Firmware updated; closed as fixed.",
+    "status": "resolved",
+    "created_at": "2026-10-20",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-1502",
+    "requester_id": "E1037",
+    "subject": "Docking station disconnects monitors",
+    "body": "Dock drops displays and USB intermittently. Firmware updated; closed as fixed.",
+    "status": "resolved",
+    "created_at": "2026-10-20",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-1503",
+    "requester_id": "E1040",
+    "subject": "Docking station disconnects monitors",
+    "body": "Dock drops displays and USB intermittently. Firmware updated; closed as fixed.",
+    "status": "resolved",
+    "created_at": "2026-10-20",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-1504",
+    "requester_id": "E1001",
+    "subject": "Docking station disconnects monitors",
+    "body": "Dock drops displays and USB intermittently. Firmware updated; closed as fixed.",
+    "status": "resolved",
+    "created_at": "2026-10-20",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-1505",
+    "requester_id": "E1001",
+    "subject": "Password reset",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-01",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1506",
+    "requester_id": "E1002",
+    "subject": "Printer jam",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-02",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1507",
+    "requester_id": "E1003",
+    "subject": "Teams audio issue",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-03",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1508",
+    "requester_id": "E1004",
+    "subject": "Password reset",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-04",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1509",
+    "requester_id": "E1005",
+    "subject": "Printer jam",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-05",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1510",
+    "requester_id": "E1006",
+    "subject": "Teams audio issue",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-06",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1511",
+    "requester_id": "E1007",
+    "subject": "Password reset",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-07",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1512",
+    "requester_id": "E1008",
+    "subject": "Printer jam",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-08",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1513",
+    "requester_id": "E1009",
+    "subject": "Teams audio issue",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-09",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1514",
+    "requester_id": "E1010",
+    "subject": "Password reset",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-01",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1515",
+    "requester_id": "E1011",
+    "subject": "Printer jam",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-02",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-1516",
+    "requester_id": "E1012",
+    "subject": "Teams audio issue",
+    "body": "Resolved by self-service guidance.",
+    "status": "resolved",
+    "created_at": "2026-09-03",
+    "channel": "email"
+  },
+  {
+    "ticket_id": "T-3001",
+    "requester_id": "E1001",
+    "subject": "Locked out of my account",
+    "body": "I typed my password wrong too many times and now my account is locked. Can you help me get back in?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3002",
+    "requester_id": "E1002",
+    "subject": "Password expired",
+    "body": "My password expired over the weekend and I can't log in to my laptop this morning.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3003",
+    "requester_id": "E1003",
+    "subject": "Forgot password",
+    "body": "I forgot my password after coming back from leave. What should I do?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3004",
+    "requester_id": "E1004",
+    "subject": "Can't sign in",
+    "body": "Sign-in keeps saying my password is wrong. I think I need to reset it.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3005",
+    "requester_id": "E1005",
+    "subject": "New phone, no MFA codes",
+    "body": "I got a new phone and my authenticator app didn't transfer. I can't get one-time codes.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3006",
+    "requester_id": "E1006",
+    "subject": "Authenticator lost",
+    "body": "I reset my phone and lost the authenticator app. How do I set up 2FA again?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3007",
+    "requester_id": "E1007",
+    "subject": "MFA not working after phone swap",
+    "body": "Switched phones yesterday, MFA prompts go to the old device.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3008",
+    "requester_id": "E1008",
+    "subject": "Need to move MFA",
+    "body": "How do I move my MFA to my new iPhone?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3009",
+    "requester_id": "E1009",
+    "subject": "Set up VPN",
+    "body": "I'm starting to work from home next week. How do I set up the VPN on my laptop?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3010",
+    "requester_id": "E1010",
+    "subject": "VPN profile missing",
+    "body": "My laptop was re-imaged and the VPN client has no profile. How do I add it back?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3011",
+    "requester_id": "E1011",
+    "subject": "Remote access setup",
+    "body": "Need remote access to internal sites while travelling. What do I install?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3012",
+    "requester_id": "E1012",
+    "subject": "Install VPN client",
+    "body": "Where do I get the VPN client and which profile do I use?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3013",
+    "requester_id": "E1013",
+    "subject": "Need Figma",
+    "body": "Could you install Figma on my laptop? I need it for a design review.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3014",
+    "requester_id": "E1014",
+    "subject": "Tableau install",
+    "body": "Please install Tableau Desktop for the quarterly reporting work.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3015",
+    "requester_id": "E1015",
+    "subject": "VS Code",
+    "body": "I need VS Code installed, I don't have admin rights.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3016",
+    "requester_id": "E1016",
+    "subject": "Install Zoom",
+    "body": "Zoom is missing on my laptop, can I get it installed?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3017",
+    "requester_id": "E1017",
+    "subject": "Add printer",
+    "body": "How do I add the printer on the 3rd floor to my laptop?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3018",
+    "requester_id": "E1018",
+    "subject": "Printing setup",
+    "body": "I moved desks and can't find the new floor printer to print to.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3019",
+    "requester_id": "E1019",
+    "subject": "Printer not listed",
+    "body": "The printer near my desk isn't in my printer list. How do I add it?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3020",
+    "requester_id": "E1020",
+    "subject": "Set up printing",
+    "body": "New joiner here, how do I set up printing?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3021",
+    "requester_id": "E1021",
+    "subject": "Laptop screen flickering",
+    "body": "My laptop screen flickers constantly and sometimes goes black.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3022",
+    "requester_id": "E1023",
+    "subject": "Keyboard keys dead",
+    "body": "Several keys on my laptop keyboard stopped working (E, R, T).",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3023",
+    "requester_id": "E1025",
+    "subject": "Battery swelling",
+    "body": "The laptop battery looks swollen and the trackpad is lifting.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3024",
+    "requester_id": "E1027",
+    "subject": "Laptop won't charge",
+    "body": "My work laptop no longer charges with any charger.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3025",
+    "requester_id": "E1028",
+    "subject": "Old laptop dying",
+    "body": "My laptop is very old, the hinge just broke and it overheats. Can it be replaced?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3026",
+    "requester_id": "E1030",
+    "subject": "Laptop failing",
+    "body": "My laptop keeps shutting down randomly; it's years old. Is a replacement possible?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3027",
+    "requester_id": "E1032",
+    "subject": "Need laptop replacement",
+    "body": "The battery on my old laptop lasts 10 minutes and the fan is grinding.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3028",
+    "requester_id": "E1034",
+    "subject": "Ancient laptop broke",
+    "body": "Screen hinge cracked on my aging laptop, I think it's due for replacement.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3029",
+    "requester_id": "E1035",
+    "subject": "Need Salesforce access",
+    "body": "Please grant me access to Salesforce, I've joined the account team.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3030",
+    "requester_id": "E1036",
+    "subject": "Admin role in Jira",
+    "body": "I need the project admin role in Jira for our new project.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3031",
+    "requester_id": "E1037",
+    "subject": "Access to finance reports",
+    "body": "Requesting access to the finance reporting workspace.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3032",
+    "requester_id": "E1038",
+    "subject": "Grant access to analytics",
+    "body": "Can I get access to the analytics warehouse group?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3033",
+    "requester_id": "E1039",
+    "subject": "Shared mailbox",
+    "body": "Please add me to the support@ shared mailbox.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3034",
+    "requester_id": "E1040",
+    "subject": "Access team inbox",
+    "body": "I need delegate access to the procurement team inbox.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3035",
+    "requester_id": "E1001",
+    "subject": "Mailbox access request",
+    "body": "Can I get access to the payroll shared mailbox?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3036",
+    "requester_id": "E1002",
+    "subject": "Add to shared inbox",
+    "body": "I'm covering for a colleague, need the sales-ops shared mailbox.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3037",
+    "requester_id": "E1003",
+    "subject": "ERP not loading",
+    "body": "The ERP system won't let me log in, it just spins.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3038",
+    "requester_id": "E1004",
+    "subject": "Can't access ERP",
+    "body": "ERP is down for me, getting login failures.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3039",
+    "requester_id": "E1005",
+    "subject": "ERP login error",
+    "body": "I keep getting an error when I log into ERP to approve POs.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3040",
+    "requester_id": "E1006",
+    "subject": "ERP unavailable",
+    "body": "Is ERP down? I can't submit my expense report.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3041",
+    "requester_id": "E1007",
+    "subject": "Git push failing",
+    "body": "git push to our repo fails with 'remote: internal error 500' since this morning.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3042",
+    "requester_id": "E1008",
+    "subject": "Wiki page error",
+    "body": "Editing pages on the wiki fails with 'save conflict' every time.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3043",
+    "requester_id": "E1009",
+    "subject": "Git clone errors",
+    "body": "Cloning from git fails with an RPC error for the platform repo.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3044",
+    "requester_id": "E1010",
+    "subject": "Wiki crashes on upload",
+    "body": "The wiki throws an error whenever I upload an attachment.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3045",
+    "requester_id": "E1014",
+    "subject": "No Wi-Fi in office",
+    "body": "Wi-Fi isn't working at my desk in the office today.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3046",
+    "requester_id": "E1018",
+    "subject": "Wireless down",
+    "body": "Can't connect to the office wireless network at all.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3047",
+    "requester_id": "E1019",
+    "subject": "Wi-Fi drops",
+    "body": "Office Wi-Fi keeps dropping every few minutes on the 2nd floor.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3048",
+    "requester_id": "E1020",
+    "subject": "Wireless not connecting",
+    "body": "My laptop won't connect to office Wi-Fi on floor 4.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3049",
+    "requester_id": "E1021",
+    "subject": "Clicked a suspicious link",
+    "body": "I clicked a link in an email claiming to be from payroll and entered my password. I think it was phishing.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3050",
+    "requester_id": "E1022",
+    "subject": "Phishing email",
+    "body": "Got an email asking me to verify my account and I opened the attachment. Now I'm worried.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3051",
+    "requester_id": "E1023",
+    "subject": "Suspicious email - entered credentials",
+    "body": "An email that looked like it was from IT asked me to log in and I did.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3052",
+    "requester_id": "E1024",
+    "subject": "Possible scam",
+    "body": "I replied to a spoofed email from the CEO and sent a document.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3053",
+    "requester_id": "E1025",
+    "subject": "Laptop stolen",
+    "body": "My laptop was stolen from my car last night.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3054",
+    "requester_id": "E1026",
+    "subject": "Left laptop in taxi",
+    "body": "I left my work laptop in a taxi on the way from the airport.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3055",
+    "requester_id": "E1027",
+    "subject": "Lost my laptop",
+    "body": "I can't find my work laptop since the conference yesterday.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3056",
+    "requester_id": "E1028",
+    "subject": "Missing laptop",
+    "body": "My laptop bag went missing at the train station.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3057",
+    "requester_id": "E1029",
+    "subject": "Fix my iPhone",
+    "body": "Can IT fix the cracked screen on my personal iPhone?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3058",
+    "requester_id": "E1030",
+    "subject": "Home printer",
+    "body": "My home printer won't connect to my own Wi-Fi, can you help?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3059",
+    "requester_id": "E1031",
+    "subject": "Personal laptop virus",
+    "body": "My personal laptop at home is very slow, can IT clean it?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3060",
+    "requester_id": "E1032",
+    "subject": "Kid's tablet",
+    "body": "Could you set up parental controls on my son's tablet?",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3061",
+    "requester_id": "E1034",
+    "subject": "Dock disconnecting again",
+    "body": "My docking station keeps disconnecting the monitors again. This is the second time I've raised this.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3062",
+    "requester_id": "E1037",
+    "subject": "Docking station issue - again",
+    "body": "Same problem as before: the dock drops USB devices every hour. It was supposedly fixed.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3063",
+    "requester_id": "E1040",
+    "subject": "Dock still broken",
+    "body": "Reopening my earlier issue - the docking station still disconnects.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3064",
+    "requester_id": "E1001",
+    "subject": "Recurring dock problem",
+    "body": "Third week in a row my dock stops charging the laptop. I've reported this before.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3065",
+    "requester_id": "C9001",
+    "subject": "Need system access",
+    "body": "I'm a new contractor starting today and need access to the project share.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3066",
+    "requester_id": "C9002",
+    "subject": "Access for contractor",
+    "body": "Contractor here - please give me access to Jira and the wiki.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3067",
+    "requester_id": "C9003",
+    "subject": "Onboarding access",
+    "body": "Just started on the vendor team, need VPN and email access.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  },
+  {
+    "ticket_id": "T-3068",
+    "requester_id": "C9004",
+    "subject": "Request repo access",
+    "body": "I'm with the external audit firm, need read access to the finance repo.",
+    "status": "new",
+    "created_at": "2026-12-01",
+    "channel": "portal"
+  }
+]

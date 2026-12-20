@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-type-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Install (locked)
+        run: uv sync --frozen
+      - name: Ruff lint
+        run: uv run ruff check src tests scripts
+      - name: Ruff format
+        run: uv run ruff format --check src tests scripts
+      - name: Mypy (strict)
+        run: uv run mypy
+      - name: Pytest (unit, MCP stdio, KB over HTTP, fault injection, workflow)
+        run: uv run pytest -q
+
+  offline-eval:
+    # Replays the committed LLM response cache: no API key, fully deterministic.
+    # Fails if any golden case that passes in the committed baseline now fails.
+    runs-on: ubuntu-latest
+    needs: lint-type-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv sync --frozen
+      - name: Run golden suite (gpt-4o-mini, cache replay)
+        run: >
+          uv run python -m enterprise_agent.eval.run
+          --model gpt-4o-mini --cache replay --name ci-gpt-4o-mini --out var/ci
+      - name: Regression gate vs committed baseline
+        run: >
+          uv run python -m enterprise_agent.eval.compare
+          results/baseline/gpt-4o-mini.json var/ci/ci-gpt-4o-mini.json
+          --md var/ci/regression.md --fail-on-regression
+      - name: Job summary
+        if: always()
+        run: cat var/ci/regression.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-eval
+          path: var/ci/

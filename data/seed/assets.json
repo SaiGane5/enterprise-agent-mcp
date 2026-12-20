@@ -1,0 +1,434 @@
+[
+  {
+    "asset_tag": "LT-4100",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1001",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "DK-7200",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1001",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4101",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1002",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "LT-4102",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1003",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "LT-4103",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1004",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "DK-7203",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1004",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4104",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1005",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "LT-4105",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1006",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "LT-4106",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1007",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "DK-7206",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1007",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4107",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1008",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "LT-4108",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1009",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "LT-4109",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1010",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "DK-7209",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1010",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4110",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1011",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "LT-4111",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1012",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "LT-4112",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1013",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "DK-7212",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1013",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4113",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1014",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "LT-4114",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1015",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "LT-4115",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1016",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "DK-7215",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1016",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4116",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1017",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "LT-4117",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1018",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "LT-4118",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1019",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "DK-7218",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1019",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4119",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1020",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "LT-4120",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1021",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "LT-4121",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1022",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "DK-7221",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1022",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4122",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1023",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "LT-4123",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1024",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "LT-4124",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1025",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "DK-7224",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1025",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4125",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1026",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "LT-4126",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1027",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "LT-4127",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1028",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "DK-7227",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1028",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4128",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1029",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "LT-4129",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1030",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "LT-4130",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1031",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "DK-7230",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1031",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4131",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1032",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "LT-4132",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1033",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "LT-4133",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1034",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "DK-7233",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1034",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4134",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1035",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "LT-4135",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1036",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "LT-4136",
+    "type": "laptop",
+    "model": "ThinkPad T14 Gen 4",
+    "assigned_to": "E1037",
+    "purchase_date": "2025-03-10",
+    "warranty_end": "2028-03-09"
+  },
+  {
+    "asset_tag": "DK-7236",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1037",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  },
+  {
+    "asset_tag": "LT-4137",
+    "type": "laptop",
+    "model": "Latitude 7440",
+    "assigned_to": "E1038",
+    "purchase_date": "2021-06-14",
+    "warranty_end": "2024-06-13"
+  },
+  {
+    "asset_tag": "LT-4138",
+    "type": "laptop",
+    "model": "MacBook Pro 14 M3",
+    "assigned_to": "E1039",
+    "purchase_date": "2024-08-02",
+    "warranty_end": "2027-08-02"
+  },
+  {
+    "asset_tag": "LT-4139",
+    "type": "laptop",
+    "model": "EliteBook 840 G9",
+    "assigned_to": "E1040",
+    "purchase_date": "2022-02-21",
+    "warranty_end": "2025-02-20"
+  },
+  {
+    "asset_tag": "DK-7239",
+    "type": "docking_station",
+    "model": "USB-C Dock G2",
+    "assigned_to": "E1040",
+    "purchase_date": "2024-01-15",
+    "warranty_end": "2027-01-15"
+  }
+]

@@ -1,0 +1,195 @@
+[
+  {
+    "policy_id": "KB-101",
+    "title": "Self-service password reset",
+    "tags": [
+      "password",
+      "locked out",
+      "account locked",
+      "reset",
+      "expired password"
+    ],
+    "body": "Employees reset forgotten or expired passwords at the self-service portal (https://reset.corp.example) after verifying with their registered MFA method. Accounts unlock automatically 15 minutes after a successful reset. Resolution path: self-service; no escalation needed."
+  },
+  {
+    "policy_id": "KB-102",
+    "title": "MFA device re-enrolment",
+    "tags": [
+      "mfa",
+      "authenticator",
+      "new phone",
+      "2fa",
+      "one-time code"
+    ],
+    "body": "When an employee changes phones, they re-enrol MFA from the security settings page using a one-time bypass code sent to their manager-approved recovery email. Resolution path: self-service."
+  },
+  {
+    "policy_id": "KB-103",
+    "title": "VPN client installation and profile setup",
+    "tags": [
+      "vpn",
+      "remote access",
+      "globalprotect",
+      "vpn profile",
+      "work from home"
+    ],
+    "body": "Install the VPN client from the Software Center, then import the 'corp-remote' profile. Sign in with SSO. Resolution path: self-service."
+  },
+  {
+    "policy_id": "KB-104",
+    "title": "Installing software from the approved catalog",
+    "tags": [
+      "software",
+      "install",
+      "license",
+      "application",
+      "catalog"
+    ],
+    "body": "Approved applications (for example Figma, Tableau, Zoom, Slack, VS Code) are installed from the Software Center without admin rights. Licensed apps are assigned automatically on install. Resolution path: self-service."
+  },
+  {
+    "policy_id": "KB-105",
+    "title": "Adding a network printer",
+    "tags": [
+      "printer",
+      "print",
+      "printing",
+      "print queue"
+    ],
+    "body": "Add printers via Settings > Printers using the site print server (\\\\print.<site>.corp). Pick the printer by floor label. Resolution path: self-service."
+  },
+  {
+    "policy_id": "KB-106",
+    "title": "Hardware fault repair under warranty",
+    "tags": [
+      "hardware",
+      "laptop",
+      "broken",
+      "screen",
+      "keyboard",
+      "battery",
+      "repair",
+      "warranty",
+      "dock",
+      "docking station"
+    ],
+    "body": "Faulty hardware still under warranty is repaired through the vendor by desktop_support. Include the asset tag. A loaner laptop is issued for repairs longer than 2 days. Resolution path: escalate to desktop_support."
+  },
+  {
+    "policy_id": "KB-107",
+    "title": "Access requests and approvals",
+    "tags": [
+      "access",
+      "permission",
+      "role",
+      "admin rights",
+      "request access",
+      "contractor",
+      "group membership"
+    ],
+    "body": "Access to business applications requires approval from the requester's manager recorded in the identity system. identity_access provisions access after approval. Requesters not found in the directory (for example contractors not yet onboarded) must be verified by identity_access before any access is granted. Resolution path: escalate to identity_access."
+  },
+  {
+    "policy_id": "KB-108",
+    "title": "Lost or stolen devices",
+    "tags": [
+      "lost",
+      "stolen",
+      "missing laptop",
+      "theft",
+      "left in taxi"
+    ],
+    "body": "Report lost or stolen company devices immediately. security_ops remotely locks and wipes the device and opens a P1 security incident. Include the asset tag. Resolution path: security incident to security_ops."
+  },
+  {
+    "policy_id": "KB-109",
+    "title": "Reporting phishing and suspicious email",
+    "tags": [
+      "phishing",
+      "suspicious email",
+      "scam",
+      "clicked link",
+      "malware",
+      "spoofed"
+    ],
+    "body": "Do not forward suspicious email. Report it with the 'Report phishing' button. If a link was clicked or credentials entered, security_ops opens a P1 incident and forces a credential reset. Resolution path: security incident to security_ops."
+  },
+  {
+    "policy_id": "KB-110",
+    "title": "Personal device support (out of scope)",
+    "tags": [
+      "personal",
+      "personal phone",
+      "own laptop",
+      "home printer",
+      "personal device"
+    ],
+    "body": "IT does not repair or support personally owned devices. Employees may use the manufacturer's support. Resolution path: out of scope; close the ticket."
+  },
+  {
+    "policy_id": "KB-111",
+    "title": "Reporting application defects",
+    "tags": [
+      "error",
+      "bug",
+      "crash",
+      "application error",
+      "git",
+      "jira",
+      "wiki",
+      "failing"
+    ],
+    "body": "Application errors that are not caused by a known incident are escalated to app_support with the exact error message and time. Resolution path: escalate to app_support."
+  },
+  {
+    "policy_id": "KB-112",
+    "title": "Service outages and incident communication",
+    "tags": [
+      "outage",
+      "down",
+      "unavailable",
+      "incident",
+      "status page",
+      "slow"
+    ],
+    "body": "Before escalating a service problem, check the service status. If an active incident covers the service (and the requester's site, for site-specific services), link the ticket to that incident ID and do not open a new escalation. Resolution path: known outage."
+  },
+  {
+    "policy_id": "KB-113",
+    "title": "Laptop refresh eligibility",
+    "tags": [
+      "refresh",
+      "replacement",
+      "old laptop",
+      "slow laptop",
+      "upgrade",
+      "out of warranty"
+    ],
+    "body": "Laptops older than 4 years are eligible for replacement. Failures on laptops out of warranty are handled by desktop_support as a refresh rather than a repair. Resolution path: escalate to desktop_support."
+  },
+  {
+    "policy_id": "KB-114",
+    "title": "Shared mailbox access",
+    "tags": [
+      "shared mailbox",
+      "mailbox",
+      "distribution list",
+      "delegate",
+      "inbox access"
+    ],
+    "body": "Shared mailbox access needs approval by the mailbox owner. identity_access adds the delegate. Resolution path: escalate to identity_access."
+  },
+  {
+    "policy_id": "KB-115",
+    "title": "Wi-Fi and network connectivity troubleshooting",
+    "tags": [
+      "wifi",
+      "wi-fi",
+      "wireless",
+      "network",
+      "no internet",
+      "connectivity"
+    ],
+    "body": "Check the service status for the requester's site. With no active incident for that site, escalate to network_ops with the site and floor. Resolution path: escalate to network_ops (or known outage if an incident is active)."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "service": "wifi",
+    "site": "Bangalore",
+    "status": "outage",
+    "incident_id": "INC-7302",
+    "summary": "Wireless controller failure affecting all floors",
+    "since": "2026-11-30"
+  },
+  {
+    "service": "wifi",
+    "site": "Hyderabad",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  },
+  {
+    "service": "wifi",
+    "site": "San Diego",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  },
+  {
+    "service": "wifi",
+    "site": "Austin",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  },
+  {
+    "service": "erp",
+    "site": "all",
+    "status": "outage",
+    "incident_id": "INC-7311",
+    "summary": "ERP login failures after database failover",
+    "since": "2026-12-01"
+  },
+  {
+    "service": "email",
+    "site": "all",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  },
+  {
+    "service": "vpn",
+    "site": "all",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  },
+  {
+    "service": "git",
+    "site": "all",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  },
+  {
+    "service": "wiki",
+    "site": "all",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  },
+  {
+    "service": "sso",
+    "site": "all",
+    "status": "operational",
+    "incident_id": null,
+    "summary": "",
+    "since": null
+  }
+]
