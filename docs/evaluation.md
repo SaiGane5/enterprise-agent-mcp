@@ -46,6 +46,10 @@ Applied in order to every failed case, using only the trace:
    `missed_tool:<t>`, `omitted_fact:<f>` (retrieved but left out of the answer),
    `fact_unavailable_after_missed_tool:<f>`.
 
+A case whose run crashed (for example, the LLM API was unreachable) is labelled
+`llm_api_error`, never `agent`. The run summary counts `errored_cases`, and `eval.run` exits
+with status 2 if any case crashed, so a broken run can't be mistaken for a model result.
+
 ## Regression reports
 
 `python -m enterprise_agent.eval.compare BASE.json CAND.json --md diff.md --fail-on-regression`

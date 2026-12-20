@@ -334,15 +334,38 @@ if (!D.agent_runs.length) {
     enterprise_agent.eval.run</code>), they appear here from <code>results/runs/*.json</code>
     with per-model metrics, and <code>eval.compare</code> produces the regression diff by cause.</div>`;
 } else {
-  $('#evals-body').innerHTML = `<table><thead><tr><th>Run</th><th>Model</th><th>Variant</th><th>Faults</th>
-    <th class="num">Task success</th><th class="num">Route acc.</th><th class="num">Tool P / R</th>
-    <th class="num">Fact cov.</th><th>Failures (agent/tool/data)</th><th>Source</th></tr></thead><tbody>` +
-    D.agent_runs.map(({run, summary: s, file}) => `<tr><td>${esc(run.name)}</td><td>${esc(run.model)}</td>
-      <td>${run.variant}</td><td class="mono">${run.faults ? esc(run.faults) + (run.resilience ? ' (on)' : ' (off)') : '—'}</td>
-      <td class="num">${s.passed}/${s.cases} (${pct(s.task_success_rate)})</td><td class="num">${pct(s.route_accuracy)}</td>
+  const label = r => r.variant === 'degraded' ? 'degraded agent change'
+    : r.faults ? `faults, resilience ${r.resilience ? 'on' : 'off'}`
+    : r.model === D.agent_runs[0].run.model ? 'baseline' : 'model version update';
+  $('#evals-body').innerHTML = `<p class="desc">Real OpenAI runs; ${D.agent_runs.every(r => !r.summary.errored_cases) ? 'no run had crashed cases' : 'some runs had crashed cases'}.
+    Fault runs: <code>${esc((D.agent_runs.find(r => r.run.faults) || {run: {}}).run.faults || '')}</code>, seed 0.</p>
+    <table><thead><tr><th>Run</th><th>Model</th>
+    <th class="num">Task success</th><th class="num">Route</th><th class="num">Tool P / R</th>
+    <th class="num">Facts</th><th class="num">agent / tool / data</th></tr></thead><tbody>` +
+    D.agent_runs.map(({run, summary: s, file}) => `<tr title="${esc(file)}"><td><strong>${esc(label(run))}</strong><br><span class="mono" style="color:var(--text-2)">${esc(file.replace('results/runs/', ''))}</span></td>
+      <td>${esc(run.model)}</td>
+      <td class="num"><strong>${s.passed}/${s.cases}</strong><br>${pct(s.task_success_rate)}</td><td class="num">${pct(s.route_accuracy)}</td>
       <td class="num">${s.tool_precision.toFixed(3)} / ${s.tool_recall.toFixed(3)}</td><td class="num">${pct(s.fact_coverage)}</td>
-      <td>${s.failures_by_cause.agent} / ${s.failures_by_cause.tool} / ${s.failures_by_cause.data}</td>
-      <td><code>${esc(file)}</code></td></tr>`).join('') + '</tbody></table>';
+      <td class="num">${s.failures_by_cause.agent} / ${s.failures_by_cause.tool} / ${s.failures_by_cause.data}</td></tr>`).join('') + '</tbody></table>';
+}
+if (D.diffs.length) {
+  $('#evals-body').insertAdjacentHTML('beforeend', `<h2 style="margin-top:22px">Regression diffs</h2>
+    <p class="desc">Case-level gate: any case that passed in the baseline and fails in the
+    candidate fails CI, and is listed with its attributed cause. Pick a diff:</p>
+    <div class="row"><select id="diff-pick">${D.diffs.map((d, i) => `<option value="${i}">${esc(d.baseline)} → ${esc(d.candidate)}</option>`).join('')}</select>
+    <span id="diff-gate"></span></div><div id="diff-body"></div>`);
+  const renderDiff = () => {
+    const d = D.diffs[+$('#diff-pick').value];
+    $('#diff-gate').innerHTML = d.regressed.length ? `<span class="err" style="font-size:13px">✗ gate fails: ${d.regressed.length} regressed</span>` : '<span class="ok">✓ gate passes</span>';
+    const m = Object.entries(d.metrics).map(([k, v]) => `<tr><td>${k}</td><td class="num">${v.baseline ?? '—'}</td><td class="num">${v.candidate ?? '—'}</td>
+      <td class="num ${v.delta > 0 ? 'ok' : v.delta < 0 ? 'err' : ''}" style="font-size:13px">${v.delta == null ? '' : (v.delta > 0 ? '+' : '') + v.delta.toFixed(4)}</td></tr>`).join('');
+    const causes = Object.entries(d.regressed_by_cause).filter(([, n]) => n).map(([c, n]) => `${c} ${n}`).join(' · ') || 'none';
+    $('#diff-body').innerHTML = `<div class="grid2"><div><table><thead><tr><th>Metric</th><th class="num">Baseline</th><th class="num">Candidate</th><th class="num">Δ</th></tr></thead><tbody>${m}</tbody></table>
+      <p class="desc" style="margin-top:10px">Regressed by cause: <strong>${causes}</strong> · fixed: ${d.fixed.length}${d.fixed.length ? ' (' + d.fixed.map(esc).join(', ') + ')' : ''} · report: <code>${esc(d.file)}</code></p></div>
+      <div class="scroll" style="max-height:340px"><table><thead><tr><th>Regressed case</th><th>Cause</th><th>Reasons</th></tr></thead><tbody>${
+      d.regressed.map(r => `<tr><td><code>${esc(r.case_id)}</code></td><td>${esc(r.cause)}</td><td class="mono">${r.reasons.map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  };
+  $('#diff-pick').onchange = renderDiff; renderDiff();
 }
 
 // Tests

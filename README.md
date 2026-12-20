@@ -11,11 +11,9 @@ Everything is local and synthetic: no real people, companies or credentials.
 tools, fault-injection results, golden set and tests. It is generated from the code and the
 committed results by `scripts/build_dashboard.py`.
 
-> **Status of results.** The tool-layer resilience benchmark below comes from real runs, and its
-> raw output is committed. The LLM agent evals (model comparison, degraded-agent regression, and
-> faults end-to-end) have **not been run yet**: the OpenAI account available while building this
-> had no API credits. Those rows say *not run*. They will be filled in only from committed raw
-> outputs of real runs.
+> **Every number below comes from a real run** whose raw output is committed under `results/`
+> (per-case scores, attributions and full traces). The LLM responses are committed under
+> `cache/llm/`, so any agent run can be replayed exactly, offline and for free.
 
 ## Architecture
 
@@ -115,18 +113,53 @@ Source: [`results/tool_resilience/tool_resilience.json`](results/tool_resilience
 `UPSTREAM_UNAVAILABLE` after 4 attempts. With it off, the final errors were 147
 `UPSTREAM_UNAVAILABLE`, 60 `TIMEOUT`, 51 `AUTH_FAILED` and 48 `MALFORMED_DATA`.
 
-### Agent evaluation on the golden set (68 cases)
+### Agent evaluation on the golden set (68 cases, real OpenAI runs)
 
-| Run | Model | Task success | Route acc. | Tool P / R | Fact coverage | Source |
-|---|---|---|---|---|---|---|
-| baseline | gpt-4o-mini | not run | not run | not run | not run | — |
-| model update | gpt-4.1-mini | not run | not run | not run | not run | — |
-| degraded agent change | gpt-4o-mini | not run | not run | not run | not run | — |
-| faults, resilience on / off | gpt-4o-mini | not run | not run | not run | not run | — |
+| Run | Model | Task success | Route acc. | Team acc. | Tool P / R | Fact coverage | Failures (agent / tool / data) | Source |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| baseline | gpt-4o-mini | **63/68 (92.65%)** | 94.12% | 100% | 0.9223 / 0.9979 | 98.53% | 5 / 0 / 0 | [`runs/gpt-4o-mini.json`](results/runs/gpt-4o-mini.json) |
+| model version update | gpt-4.1-mini | **66/68 (97.06%)** | 100% | 97.37% | 0.9171 / 0.9939 | 97.79% | 2 / 0 / 0 | [`runs/gpt-4.1-mini.json`](results/runs/gpt-4.1-mini.json) |
+| degraded agent change | gpt-4o-mini | **0/68 (0%)** | 73.53% | 100% | 0.8071 / 0.7945 | 97.06% | 68 / 0 / 0 | [`runs/degraded.json`](results/runs/degraded.json) |
+| faults, resilience **on** | gpt-4o-mini | **63/68 (92.65%)** | 94.12% | 100% | 0.9223 / 0.9979 | 98.53% | 5 / 0 / 0 | [`runs/faults-resilience-on.json`](results/runs/faults-resilience-on.json) |
+| faults, resilience **off** | gpt-4o-mini | **25/68 (36.76%)** | 63.24% | 89.47% | 0.9056 / 0.8880 | 60.78% | 0 / 43 / 0 | [`runs/faults-resilience-off.json`](results/runs/faults-resilience-off.json) |
 
-These need OpenAI API credit. The commands are under [Reproduce](#reproduce). Each run writes
-`results/runs/<name>.json/.csv`. `eval.compare` produces the regression diff by attributed
-cause.
+Fault runs use `5xx=0.15, latency=0.05, 401=0.1, malformed=0.05`, seed 0. With resilience on,
+the run absorbed 104 retries and 26 token refreshes and ended with the same 63 passes as the
+clean run. With it off, 128 of 404 tool calls failed and every one of the 43 failures was
+attributed to `tool`. All five runs finished with `errored_cases: 0`.
+
+### Regression reports (`eval.compare`, case-level gate)
+
+| Change | Δ task success | Regressed cases (by cause) | Fixed | Gate | Report |
+|---|---:|---|---:|---|---|
+| model update gpt-4o-mini → gpt-4.1-mini | +0.0441 | 2 (agent 2) | 5 | **fails** | [md](results/diffs/model_update_4o-mini_to_4.1-mini.md) |
+| agent change → degraded variant | −0.9265 | 63 (agent 63) | 0 | **fails** | [md](results/diffs/agent_change_degraded.md) |
+| resilience on → off under faults | −0.5589 | 38 (tool 38) | 0 | **fails** | [md](results/diffs/faults_resilience_on_vs_off.md) |
+
+What the diffs show:
+
+* **The model update is better on average and still regresses two cases.** `gpt-4.1-mini` fixes
+  the 5 baseline failures (4 self-service tickets sent to `out_of_scope`, and one missed
+  `list_assets`). But it skips `get_policy` on `personal_device_4` and `wifi_no_outage_2`, and
+  on the latter routes to `desktop_support` instead of `network_ops`. A gate on averages would
+  have shipped that. The case-level gate stops it and names the cause.
+* **The degraded agent change** (enrichment rules dropped from the prompt, `get_policy` removed
+  from the policy phase) is attributed entirely to `agent`: `missed_tool:get_policy` in all 63
+  regressions, plus 14 wrong routes (11 `escalate` and 3 `out_of_scope` for self-service
+  tickets). Task success is 0 because every golden case expects `get_policy`, and recall gates
+  success.
+* **Turning resilience off** is attributed entirely to `tool`: the same agent and model,
+  starved of evidence by 5xx, timeouts, 401s and malformed payloads.
+
+**Replay check:** a `--cache replay` run of the baseline reproduced all 68 cases exactly (same
+decisions, answers and scores) with 0 API calls and 582 cache hits. CI runs this on every push.
+
+**API spend.** The committed run files total $0.2564 (`est_api_cost_usd_this_run`, from token
+usage at list prices). Three more runs aren't committed because they were superseded: two
+18-case smoke runs (one measured at $0.022, the other before usage counting covered
+`--cache off`, so unmeasured) and a first `gpt-4.1-mini` attempt ($0.1219) in which 31 cases
+crashed on `OpenAIConnectionError`. That crash led to a fix: crashes are now labelled
+`llm_api_error`, never `agent`, and a run with crashed cases exits non-zero.
 
 ## Evaluation design
 
@@ -148,8 +181,7 @@ cause.
   passed in the baseline fails in the candidate, listing each one with its attributed cause.
 * **Offline CI eval**: LLM responses are cached in `cache/llm/<model>.jsonl`, keyed by the
   canonical messages and bound tools. CI replays the cache (`--cache replay`), so it needs no
-  API key, and gates against `results/baseline/`. That job is skipped until a baseline from a
-  real run is committed.
+  API key, and gates against the committed baseline `results/baseline/gpt-4o-mini.json`.
 
 ## Reproduce
 

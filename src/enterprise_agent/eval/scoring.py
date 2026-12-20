@@ -125,12 +125,14 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
 
     team_cases = [c for c in cases if c["expected_team"]]
     causes: dict[str, int] = {"agent": 0, "tool": 0, "data": 0}
+    errored = sum(1 for c in cases if c.get("error"))
     by_scenario: dict[str, list[int]] = {}
     tool_calls = tool_errors = retries = refreshes = 0
     errors_by_code: dict[str, int] = {}
     for c in cases:
         if c["failure"]:
-            causes[c["failure"]["cause"]] += 1
+            cause = c["failure"]["cause"]
+            causes[cause] = causes.get(cause, 0) + 1
         s = by_scenario.setdefault(c["scenario"], [0, 0])
         s[0] += int(c["score"]["task_success"])
         s[1] += 1
@@ -144,6 +146,7 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
                 errors_by_code[code] = errors_by_code.get(code, 0) + 1
     return {
         "cases": n,
+        "errored_cases": errored,
         "task_success_rate": rate("task_success"),
         "passed": sum(bool(c["score"]["task_success"]) for c in cases),
         "route_accuracy": rate("route_correct"),

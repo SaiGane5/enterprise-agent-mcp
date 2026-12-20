@@ -87,6 +87,16 @@ class LLMCache:
                     cache.entries[rec["key"]] = rec
         return cache
 
+    def count(self, msg: BaseMessage) -> dict[str, Any]:
+        """Record token usage of one real API call; return its usage dict."""
+        usage: dict[str, Any] = dict(getattr(msg, "usage_metadata", None) or {})
+        self.usage.api_calls += 1
+        self.usage.input_tokens += int(usage.get("input_tokens", 0))
+        self.usage.output_tokens += int(usage.get("output_tokens", 0))
+        details = usage.get("input_token_details") or {}
+        self.usage.cached_input_tokens += int(details.get("cache_read", 0) or 0)
+        return usage
+
     async def put(self, key: str, record: dict[str, Any]) -> None:
         async with self._lock:
             self.entries[key] = record
@@ -124,7 +134,10 @@ class CachedChatOpenAI(ChatOpenAI):
     ) -> ChatResult:
         cache = self._cache
         if cache is None or cache.mode == "off":
-            return await super()._agenerate(messages, stop, run_manager, **kwargs)
+            result = await super()._agenerate(messages, stop, run_manager, **kwargs)
+            if cache is not None:
+                cache.count(result.generations[0].message)
+            return result
         key = self._key(messages, stop, kwargs)
         hit = cache.entries.get(key)
         if hit is not None:
@@ -135,12 +148,7 @@ class CachedChatOpenAI(ChatOpenAI):
             raise CacheMiss(f"no cached response for key {key[:12]} (model={self.model_name})")
         result = await super()._agenerate(messages, stop, run_manager, **kwargs)
         msg = result.generations[0].message
-        usage = getattr(msg, "usage_metadata", None) or {}
-        cache.usage.api_calls += 1
-        cache.usage.input_tokens += int(usage.get("input_tokens", 0))
-        cache.usage.output_tokens += int(usage.get("output_tokens", 0))
-        details = usage.get("input_token_details") or {}
-        cache.usage.cached_input_tokens += int(details.get("cache_read", 0) or 0)
+        usage = cache.count(msg)
         stored = AIMessage(
             content=msg.content,
             tool_calls=getattr(msg, "tool_calls", []),

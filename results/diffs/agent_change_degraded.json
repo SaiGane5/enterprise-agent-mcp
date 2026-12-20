@@ -1,0 +1,501 @@
+{
+  "baseline": "gpt-4o-mini",
+  "candidate": "degraded",
+  "metrics": {
+    "task_success_rate": {
+      "baseline": 0.9265,
+      "candidate": 0.0,
+      "delta": -0.9265
+    },
+    "route_accuracy": {
+      "baseline": 0.9412,
+      "candidate": 0.7353,
+      "delta": -0.2059
+    },
+    "team_accuracy": {
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0
+    },
+    "tool_precision": {
+      "baseline": 0.9223,
+      "candidate": 0.8071,
+      "delta": -0.1152
+    },
+    "tool_recall": {
+      "baseline": 0.9979,
+      "candidate": 0.7945,
+      "delta": -0.2034
+    },
+    "fact_coverage": {
+      "baseline": 0.9853,
+      "candidate": 0.9706,
+      "delta": -0.0147
+    }
+  },
+  "regressed": [
+    {
+      "case_id": "app_access_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "app_access_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "app_access_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "app_access_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "app_defect_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "app_defect_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "app_defect_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "app_defect_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "erp_outage_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "erp_outage_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "erp_outage_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "erp_outage_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_in_warranty_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_in_warranty_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_in_warranty_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_in_warranty_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_old_laptop_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_old_laptop_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_old_laptop_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "hw_old_laptop_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "lost_laptop_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "lost_laptop_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "lost_laptop_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "lost_laptop_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "mfa_new_phone_1",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:out_of_scope!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "mfa_new_phone_3",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "password_reset_1",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "password_reset_2",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "password_reset_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "password_reset_4",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "personal_device_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "personal_device_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "personal_device_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "personal_device_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy",
+        "fact_unavailable_after_missed_tool:KB-110"
+      ]
+    },
+    {
+      "case_id": "phishing_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "phishing_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "phishing_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "phishing_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "printer_setup_2",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "printer_setup_3",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "printer_setup_4",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:out_of_scope!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "recurring_dock_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "recurring_dock_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "recurring_dock_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "shared_mailbox_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "shared_mailbox_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "shared_mailbox_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "shared_mailbox_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "software_install_1",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "software_install_2",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "software_install_3",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "software_install_4",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "unknown_requester_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "unknown_requester_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "unknown_requester_3",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "unknown_requester_4",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "vpn_setup_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "vpn_setup_3",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:out_of_scope!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "vpn_setup_4",
+      "cause": "agent",
+      "reasons": [
+        "wrong_route:escalate!=auto_resolve",
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "wifi_no_outage_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "wifi_no_outage_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "wifi_outage_site_1",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    },
+    {
+      "case_id": "wifi_outage_site_2",
+      "cause": "agent",
+      "reasons": [
+        "missed_tool:get_policy"
+      ]
+    }
+  ],
+  "regressed_by_cause": {
+    "agent": 63,
+    "tool": 0,
+    "data": 0
+  },
+  "fixed": [],
+  "missing_in_candidate": []
+}

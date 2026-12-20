@@ -111,14 +111,34 @@ def load_json(path: Path) -> Any:
 
 
 def agent_runs() -> list[dict[str, Any]]:
+    order = [
+        "gpt-4o-mini",
+        "gpt-4.1-mini",
+        "degraded",
+        "faults-resilience-on",
+        "faults-resilience-off",
+    ]
     runs = []
-    for p in sorted((REPO_ROOT / "results" / "runs").glob("*.json")):
+    paths = sorted(
+        (REPO_ROOT / "results" / "runs").glob("*.json"),
+        key=lambda p: (order.index(p.stem) if p.stem in order else 99, p.stem),
+    )
+    for p in paths:
         r = json.loads(p.read_text())
         if "summary" in r and "run" in r:
             runs.append(
                 {"file": str(p.relative_to(REPO_ROOT)), "run": r["run"], "summary": r["summary"]}
             )
     return runs
+
+
+def diffs() -> list[dict[str, Any]]:
+    out = []
+    for p in sorted((REPO_ROOT / "results" / "diffs").glob("*.json")):
+        d = json.loads(p.read_text())
+        d["file"] = str(p.relative_to(REPO_ROOT)).replace(".json", ".md")
+        out.append(d)
+    return out
 
 
 def main() -> None:
@@ -151,6 +171,7 @@ def main() -> None:
         "tests": test_rows(),
         "golden": golden,
         "resilience": res,
+        "diffs": diffs(),
         "calls": calls,
         "agent_runs": agent_runs(),
         "counts": counts,

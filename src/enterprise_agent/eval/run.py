@@ -17,6 +17,7 @@ import asyncio
 import csv
 import json
 import subprocess
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -104,7 +105,8 @@ async def run_suite(
                 if not score.task_success:
                     failure = attribute_failure(case, state, score).model_dump()
                     if error:
-                        failure = {"cause": "agent", "reasons": [f"crash:{error}"]}
+                        # The run crashed (e.g. LLM API unreachable): not an agent verdict.
+                        failure = {"cause": "llm_api_error", "reasons": [error[:300]]}
                 return {
                     "case_id": case.case_id,
                     "scenario": case.scenario,
@@ -221,6 +223,13 @@ def main() -> None:
     )
     path = write_outputs(report, Path(a.out))
     print(json.dumps({"results": str(path), **report["run"], **report["summary"]}, indent=2))
+    if report["summary"]["errored_cases"]:
+        print(
+            f"WARNING: {report['summary']['errored_cases']} case(s) crashed; this run is "
+            "not a valid measurement. Re-run (cached calls are reused).",
+            file=sys.stderr,
+        )
+        sys.exit(2)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,348 @@
+{
+  "baseline": "faults-resilience-on",
+  "candidate": "faults-resilience-off",
+  "metrics": {
+    "task_success_rate": {
+      "baseline": 0.9265,
+      "candidate": 0.3676,
+      "delta": -0.5589
+    },
+    "route_accuracy": {
+      "baseline": 0.9412,
+      "candidate": 0.6324,
+      "delta": -0.3088
+    },
+    "team_accuracy": {
+      "baseline": 1.0,
+      "candidate": 0.8947,
+      "delta": -0.1053
+    },
+    "tool_precision": {
+      "baseline": 0.9223,
+      "candidate": 0.9056,
+      "delta": -0.0167
+    },
+    "tool_recall": {
+      "baseline": 0.9979,
+      "candidate": 0.888,
+      "delta": -0.1099
+    },
+    "fact_coverage": {
+      "baseline": 0.9853,
+      "candidate": 0.6078,
+      "delta": -0.3775
+    }
+  },
+  "regressed": [
+    {
+      "case_id": "app_access_2",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:UPSTREAM_UNAVAILABLE",
+        "search_policies:TIMEOUT"
+      ]
+    },
+    {
+      "case_id": "app_access_3",
+      "cause": "tool",
+      "reasons": [
+        "create_escalation:TIMEOUT",
+        "search_policies:AUTH_FAILED",
+        "search_policies:MALFORMED_DATA"
+      ]
+    },
+    {
+      "case_id": "app_defect_1",
+      "cause": "tool",
+      "reasons": [
+        "get_ticket:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "app_defect_3",
+      "cause": "tool",
+      "reasons": [
+        "create_escalation:UPSTREAM_UNAVAILABLE",
+        "get_policy:AUTH_FAILED",
+        "search_policies:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "app_defect_4",
+      "cause": "tool",
+      "reasons": [
+        "check_service_status:MALFORMED_DATA",
+        "get_policy:AUTH_FAILED",
+        "search_policies:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "erp_outage_4",
+      "cause": "tool",
+      "reasons": [
+        "get_ticket:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "hw_in_warranty_1",
+      "cause": "tool",
+      "reasons": [
+        "list_assets:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "hw_in_warranty_3",
+      "cause": "tool",
+      "reasons": [
+        "list_assets:UPSTREAM_UNAVAILABLE",
+        "lookup_employee:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "hw_old_laptop_1",
+      "cause": "tool",
+      "reasons": [
+        "list_assets:TIMEOUT"
+      ]
+    },
+    {
+      "case_id": "hw_old_laptop_3",
+      "cause": "tool",
+      "reasons": [
+        "list_assets:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "hw_old_laptop_4",
+      "cause": "tool",
+      "reasons": [
+        "list_assets:MALFORMED_DATA"
+      ]
+    },
+    {
+      "case_id": "lost_laptop_1",
+      "cause": "tool",
+      "reasons": [
+        "create_escalation:UPSTREAM_UNAVAILABLE",
+        "list_assets:UPSTREAM_UNAVAILABLE",
+        "lookup_employee:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "lost_laptop_3",
+      "cause": "tool",
+      "reasons": [
+        "get_ticket:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "lost_laptop_4",
+      "cause": "tool",
+      "reasons": [
+        "list_assets:TIMEOUT",
+        "search_policies:AUTH_FAILED"
+      ]
+    },
+    {
+      "case_id": "password_reset_1",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:MALFORMED_DATA",
+        "lookup_employee:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "password_reset_2",
+      "cause": "tool",
+      "reasons": [
+        "get_ticket:TIMEOUT"
+      ]
+    },
+    {
+      "case_id": "password_reset_3",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:MALFORMED_DATA",
+        "search_policies:AUTH_FAILED"
+      ]
+    },
+    {
+      "case_id": "password_reset_4",
+      "cause": "tool",
+      "reasons": [
+        "create_escalation:TIMEOUT",
+        "get_policy:MALFORMED_DATA",
+        "lookup_employee:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "personal_device_4",
+      "cause": "tool",
+      "reasons": [
+        "search_policies:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "phishing_1",
+      "cause": "tool",
+      "reasons": [
+        "get_ticket:TIMEOUT"
+      ]
+    },
+    {
+      "case_id": "printer_setup_2",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:MALFORMED_DATA",
+        "lookup_employee:MALFORMED_DATA",
+        "search_policies:TIMEOUT"
+      ]
+    },
+    {
+      "case_id": "printer_setup_3",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:MALFORMED_DATA",
+        "lookup_employee:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "printer_setup_4",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:MALFORMED_DATA",
+        "search_policies:AUTH_FAILED"
+      ]
+    },
+    {
+      "case_id": "recurring_dock_2",
+      "cause": "tool",
+      "reasons": [
+        "search_tickets:MALFORMED_DATA"
+      ]
+    },
+    {
+      "case_id": "recurring_dock_4",
+      "cause": "tool",
+      "reasons": [
+        "list_assets:UPSTREAM_UNAVAILABLE",
+        "lookup_employee:UPSTREAM_UNAVAILABLE",
+        "search_policies:TIMEOUT",
+        "search_policies:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "shared_mailbox_1",
+      "cause": "tool",
+      "reasons": [
+        "search_policies:MALFORMED_DATA",
+        "search_policies:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "shared_mailbox_4",
+      "cause": "tool",
+      "reasons": [
+        "search_policies:AUTH_FAILED",
+        "search_policies:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "software_install_1",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:AUTH_FAILED",
+        "get_policy:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "software_install_2",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:AUTH_FAILED",
+        "get_policy:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "software_install_3",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:UPSTREAM_UNAVAILABLE",
+        "lookup_employee:MALFORMED_DATA",
+        "search_policies:AUTH_FAILED"
+      ]
+    },
+    {
+      "case_id": "software_install_4",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:UPSTREAM_UNAVAILABLE",
+        "lookup_employee:UPSTREAM_UNAVAILABLE",
+        "search_policies:AUTH_FAILED",
+        "search_tickets:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "unknown_requester_1",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:UPSTREAM_UNAVAILABLE",
+        "lookup_employee:MALFORMED_DATA",
+        "search_policies:MALFORMED_DATA"
+      ]
+    },
+    {
+      "case_id": "unknown_requester_3",
+      "cause": "tool",
+      "reasons": [
+        "create_escalation:TIMEOUT",
+        "get_policy:AUTH_FAILED",
+        "get_policy:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "vpn_setup_2",
+      "cause": "tool",
+      "reasons": [
+        "check_service_status:UPSTREAM_UNAVAILABLE",
+        "get_policy:AUTH_FAILED"
+      ]
+    },
+    {
+      "case_id": "vpn_setup_3",
+      "cause": "tool",
+      "reasons": [
+        "get_policy:AUTH_FAILED",
+        "get_policy:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "vpn_setup_4",
+      "cause": "tool",
+      "reasons": [
+        "get_ticket:UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "wifi_outage_site_1",
+      "cause": "tool",
+      "reasons": [
+        "get_ticket:TIMEOUT"
+      ]
+    },
+    {
+      "case_id": "wifi_outage_site_2",
+      "cause": "tool",
+      "reasons": [
+        "lookup_employee:MALFORMED_DATA"
+      ]
+    }
+  ],
+  "regressed_by_cause": {
+    "agent": 0,
+    "tool": 38,
+    "data": 0
+  },
+  "fixed": [],
+  "missing_in_candidate": []
+}
